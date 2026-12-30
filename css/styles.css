@@ -1516,3 +1516,91 @@ html[data-page="cart"] .action-bar-quote{ display:none; }
 .swatch:active{ transform: scale(0.94); }
 .swatch.is-active{ box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--black); }
 .swatch:focus-visible{ outline: 2px solid var(--orange); outline-offset: 5px; }
+
+/* =====================================================================
+   Polish: calmer motion, tidier header, fuller home page
+   ===================================================================== */
+/* Text: no mid-word hyphens; small centred labels sit over their headings */
+h1, h2, h3, p, a, span, li{ hyphens: manual; overflow-wrap: break-word; }
+.eyebrow.center{ margin-left:auto; margin-right:auto; }
+
+/* Header: one solid bar, no pale line under it */
+.site-header{ background: var(--black); }
+.site-header::before{ display:none; }
+
+/* Motion: shorter and lighter, so pages feel quick */
+.reveal{
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    background-color 220ms var(--ease-out);
+  will-change: auto;
+}
+.reveal:not(.is-visible), .card-photo.reveal:not(.is-visible){ transform: translateY(12px); }
+.hero-copy > *, .division-head .container > *, .shop-hero-copy > *, .shop-hero-img{ animation-duration: 520ms; }
+@keyframes rise{ from{ opacity:0; transform: translateY(10px); } }
+::view-transition-old(root){ animation: vt-out 120ms ease both; }
+::view-transition-new(root){ animation: vt-in 220ms ease both; }
+@keyframes vt-out{ to{ opacity:0; } }
+@keyframes vt-in{ from{ opacity:0; } }
+.btn:hover, .division-card:hover, .support-channel:hover, .part-tile:hover{ transform:none; }
+.btn-primary:hover{ box-shadow:none; }
+
+/* Home banner: copy beside real product photos */
+.hero{ padding: clamp(56px, 7vw, 96px) 0; }
+.hero-inner{ display:grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items:center; }
+.hero-photos{ position:relative; padding: 0 0 36px 36px; animation: rise 520ms var(--ease-out) 120ms both; }
+.hero-photos img{ width:100%; object-fit:cover; border-radius: var(--radius); }
+.hero-photos img:first-child{ height:auto; aspect-ratio: 5 / 4; }
+.hero-photos img:last-child{
+  position:absolute; left:0; bottom:0; width:44%; height:auto; aspect-ratio: 1 / 1;
+  border: 6px solid var(--black);
+}
+@media (min-width: 960px){
+  .hero-inner{ grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
+  .hero-copy h1{ font-size: clamp(2rem, 3.35vw, 2.85rem); font-stretch: 112%; }
+  .hero-photos img:first-child{ aspect-ratio: 1 / 1; }
+}
+
+/* Quieter fact row, parts list and page endings */
+.fact{ padding-left: 20px; border-left: 1px solid #cdd1d6; }
+.part-tile{
+  min-height: 64px; justify-content:center;
+  background:#fff; color: var(--black);
+  border: 1px solid var(--light-grey);
+}
+.part-tile:hover{ background:#fff; border-color: var(--grey); }
+.page-cta{ border-top:0; }
+.division-go{ color: var(--orange); padding-top: 8px; }
+.division-card:hover .division-go{ letter-spacing: 0; }
+.division-cta{ margin-top: 26px; }
+
+/* Home: about text with the vent story beside it */
+.about{ background: var(--off-white); }
+.about-inner{ grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.about-story{ padding: clamp(24px, 3vw, 40px); background:#fff; border:1px solid var(--light-grey); border-radius: var(--radius); }
+.about-story .workbench-figure{ font-size: clamp(3.6rem, 7vw, 5.6rem); margin-bottom: 18px; }
+.about-story h3{ font-size: 1.25rem; }
+.about-story p:last-child{ margin:0; }
+@media (min-width: 960px){ .about-inner{ grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px; align-items:center; } }
+
+/* Forms: even spacing between fields */
+.field textarea{ display:block; }
+
+/* Phones and tablets: compact header, dark to the very bottom */
+@media (max-width: 1319px){
+  body{ padding-bottom: 0; }
+  .site-footer{ padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 900px){
+  .header-inner{ padding-top: 8px; row-gap: 0; }
+  .header-actions .btn-sm{ display:none; }
+  .nav{ padding-bottom: 0; }
+  .nav-list{ gap: clamp(14px, 4.6vw, 28px); }
+  .nav-link, .nav-link.active, .nav-link:hover{
+    padding: 0; border:0; border-radius:0; background:transparent;
+    color: var(--grey-soft); box-shadow: none;
+  }
+  .nav-link.active{ color:#fff; box-shadow: inset 0 -2px 0 var(--orange); }
+}
