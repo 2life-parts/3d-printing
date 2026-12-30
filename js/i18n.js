@@ -715,7 +715,13 @@
 
   function setLang(lang) {
     saveLang(lang);
-    applyTranslations(lang);
+    /* fade the text out, swap it, fade back in */
+    var root = document.documentElement;
+    root.classList.add("lang-swapping");
+    window.setTimeout(function () {
+      applyTranslations(lang);
+      root.classList.remove("lang-swapping");
+    }, 140);
   }
 
   window.i18n = {

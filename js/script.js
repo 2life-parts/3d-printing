@@ -32,6 +32,14 @@
     if (isCurrent) link.setAttribute("aria-current", "page");
   });
 
+  /* ---------- Header shadow once the page is scrolled ---------- */
+  var header = document.querySelector(".site-header");
+  function markScrolled() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+  if (header) {
+    window.addEventListener("scroll", markScrolled, { passive: true });
+    markScrolled();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
 
