@@ -1733,3 +1733,9 @@ h1, h2, h3, p, a, span, li{ hyphens: manual; overflow-wrap: break-word; }
 /* Page not found */
 .lost{ text-align:center; } .lost-code{ margin:0 0 6px; font-family: 'Archivo', sans-serif; font-size: clamp(4rem, 16vw, 8rem); font-weight:800; line-height:1; color: var(--orange); }
 .lost-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:28px; }
+
+/* Small laptops and iPads held sideways: the menu keeps clear of the logo and buttons */
+@media (min-width: 900px) and (max-width: 1160px){
+  .header-inner{ column-gap: 16px; } .nav-list{ gap: 16px; } .nav-link, .nav-link.active, .nav-link:hover{ font-size: 0.9rem; }
+  .header-actions{ gap: 8px; } .header-actions .btn-sm{ padding-left: 14px; padding-right: 14px; }
+}
