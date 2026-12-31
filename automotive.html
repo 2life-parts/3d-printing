@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://2life-parts.github.io/3d-printing/img/share.png">
 <meta property="og:url" content="https://2life-parts.github.io/3d-printing/automotive.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/styles.css?v=18">
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -105,10 +105,10 @@
   <!-- ===== CAR PARTS ===== -->
   <section class="section" id="car-parts">
     <div class="container">
-      <h2 class="section-title center" data-i18n="carparts.title">Parts we make</h2>
-      <p class="section-sub center" data-i18n="carparts.sub"></p>
+      <h2 class="section-title" data-i18n="carparts.title">Parts we make</h2>
+      <p class="section-sub" data-i18n="carparts.sub"></p>
 
-      <div class="grid grid-3">
+      <div class="grid parts-cards">
         <article class="card card-photo reveal" id="sill-trim">
           <div class="gallery" data-gallery>
             <img class="card-media gallery-main" src="img/parts/sill-trim-1.jpg" alt="W203 inner door sill trim" data-i18n-alt="carparts.sill-trim.title" width="1200" height="900" loading="lazy" decoding="async">
@@ -179,40 +179,29 @@
 
   <!-- ===== SERVICES ===== -->
   <section class="section" id="services">
-    <div class="container">
-      <p class="eyebrow center" data-i18n="services.eyebrow">What we do</p>
-      <h2 class="section-title center" data-i18n="services.title">From broken original to printed replacement</h2>
-      <p class="section-sub center" data-i18n="services.sub">Every part is rebuilt around your original, not a generic mold.</p>
+    <div class="container split">
+      <div class="split-head">
+      <h2 class="section-title" data-i18n="services.title">From broken original to printed replacement</h2>
+      <p class="section-sub" data-i18n="services.sub">Every part is rebuilt around your original, not a generic mold.</p>
+      </div>
 
-      <div class="grid grid-4">
-        <article class="card reveal">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3" fill="none" stroke="#ff6a1a" stroke-width="1.8" stroke-linecap="round"/><rect x="9" y="9" width="6" height="6" fill="none" stroke="#ff6a1a" stroke-width="1.8"/></svg>
-          </span>
+      <div class="rows">
+        <article class="row reveal">
           <h3 data-i18n="services.card1.title">3D Scanning</h3>
           <p data-i18n="services.card1.body">We digitize your broken or worn part with precision structured-light scanning, capturing every curve and mounting point.</p>
         </article>
 
-        <article class="card reveal">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24"><path d="M4 7 12 3l8 4-8 4-8-4Z" fill="none" stroke="#ff6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 7v10l8 4 8-4V7" fill="none" stroke="#ff6a1a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v10" fill="none" stroke="#ff6a1a" stroke-width="1.8"/></svg>
-          </span>
+        <article class="row reveal">
           <h3 data-i18n="services.card2.title">CAD Reconstruction</h3>
           <p data-i18n="services.card2.body">Broken pieces are digitally repaired and modeled to the part's original geometry and tolerances before printing.</p>
         </article>
 
-        <article class="card reveal">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#ff6a1a" stroke-width="1.8"/><line x1="4" y1="10" x2="20" y2="10" stroke="#ff6a1a" stroke-width="1.8"/><line x1="4" y1="14" x2="20" y2="14" stroke="#ff6a1a" stroke-width="1.8"/></svg>
-          </span>
+        <article class="row reveal">
           <h3 data-i18n="services.card3.title">Precision Printing</h3>
           <p data-i18n="services.card3.body">Printed layer by layer in UV-stable, impact-resistant materials matched to the part's original job under the hood or dash.</p>
         </article>
 
-        <article class="card reveal">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#ff6a1a" stroke-width="1.8"/><path d="M9 12.5l2 2 4-4.5" fill="none" stroke="#ff6a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
+        <article class="row reveal">
           <h3 data-i18n="services.card4.title">Fit-Check &amp; Finish</h3>
           <p data-i18n="services.card4.body">Each part is sanded, dyed to match, and dry-fit tested against reference drawings before it ships to you.</p>
         </article>
@@ -223,8 +212,7 @@
   <!-- ===== PROCESS ===== -->
   <section class="section section-alt" id="process">
     <div class="container">
-      <p class="eyebrow center" data-i18n="process.eyebrow">The process</p>
-      <h2 class="section-title center" data-i18n="process.title">Four steps from cracked to complete</h2>
+      <h2 class="section-title" data-i18n="process.title">Four steps from cracked to complete</h2>
 
       <div class="steps">
         <div class="step reveal">
@@ -254,32 +242,30 @@
   <!-- ===== PARTS GALLERY ===== -->
   <section class="section" id="parts">
     <div class="container">
-      <p class="eyebrow center" data-i18n="parts.eyebrow">Commonly restored</p>
-      <h2 class="section-title center" data-i18n="parts.title">Small parts, big headaches: solved</h2>
-      <p class="section-sub center" data-i18n="parts.sub">If it's brittle, discontinued, or priced like gold by a dealer, we can probably print it.</p>
+      <h2 class="section-title" data-i18n="parts.title">Small parts, big headaches: solved</h2>
+      <p class="section-sub" data-i18n="parts.sub">If it's brittle, discontinued, or priced like gold by a dealer, we can probably print it.</p>
 
-      <div class="grid grid-6 parts-grid">
-        <div class="part-tile reveal"><span data-i18n="parts.tile1">Dashboard clips</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile2">Trim &amp; mouldings</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile3">Tail-light housings</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile4">Interior brackets</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile5">Knobs &amp; levers</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile6">Grille components</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile7">HVAC vents</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile8">Switch surrounds</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile9">Door handle parts</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile10">Console inserts</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile11">Badge mounts</span></div>
-        <div class="part-tile reveal"><span data-i18n="parts.tile12">Custom / other</span></div>
-      </div>
+      <ul class="parts-list">
+        <li><span data-i18n="parts.tile1">Dashboard clips</span></li>
+        <li><span data-i18n="parts.tile2">Trim &amp; mouldings</span></li>
+        <li><span data-i18n="parts.tile3">Tail-light housings</span></li>
+        <li><span data-i18n="parts.tile4">Interior brackets</span></li>
+        <li><span data-i18n="parts.tile5">Knobs &amp; levers</span></li>
+        <li><span data-i18n="parts.tile6">Grille components</span></li>
+        <li><span data-i18n="parts.tile7">HVAC vents</span></li>
+        <li><span data-i18n="parts.tile8">Switch surrounds</span></li>
+        <li><span data-i18n="parts.tile9">Door handle parts</span></li>
+        <li><span data-i18n="parts.tile10">Console inserts</span></li>
+        <li><span data-i18n="parts.tile11">Badge mounts</span></li>
+        <li><span data-i18n="parts.tile12">Custom / other</span></li>
+      </ul>
     </div>
   </section>
 
   <!-- ===== MATERIALS ===== -->
   <section class="section section-alt" id="materials">
     <div class="container">
-      <p class="eyebrow center" data-i18n="materials.eyebrow">Materials</p>
-      <h2 class="section-title center" data-i18n="materials.title">Matched to the job, not one-size-fits-all</h2>
+      <h2 class="section-title" data-i18n="materials.title">Matched to the job, not one-size-fits-all</h2>
 
       <div class="grid grid-3">
         <article class="material-card reveal">
@@ -319,7 +305,7 @@
        3. delete the word "hidden" from the <section> tag -->
   <section class="section section-alt gallery" id="gallery" hidden>
     <div class="container">
-      <h2 class="section-title center" data-i18n="gallery.title">Before and after</h2>
+      <h2 class="section-title" data-i18n="gallery.title">Before and after</h2>
       <div class="grid grid-2 gallery-grid">
         <figure class="gallery-pair reveal">
           <div class="gallery-images">
