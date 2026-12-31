@@ -8,11 +8,11 @@
 
   /* Prices are the "starting from" per-piece prices in the 2026 catalogue (IDR). */
   var PRODUCTS = {
-    "racket-indoor":  { anchor: "racket-holder", name: "sports.p1.title", variant: "shop.variant.indoor",  price: 65000,  img: "img/sports/indoor-racket-holder-1.jpg" },
+    "racket-indoor":  { anchor: "racket-holder", name: "sports.p1.title", variant: "shop.variant.indoor",  price: 50000,  img: "img/sports/indoor-racket-holder-1.jpg" },
     "racket-outdoor": { anchor: "racket-holder", name: "sports.p1.title", variant: "shop.variant.outdoor", price: 80000,  img: "img/sports/indoor-racket-holder-1.jpg" },
-    "bag-indoor":     { anchor: "bag-holder", name: "sports.p3.title", variant: "shop.variant.indoor",  price: 35000,  img: "img/sports/bag-holder-1.jpg" },
+    "bag-indoor":     { anchor: "bag-holder", name: "sports.p3.title", variant: "shop.variant.indoor",  price: 30000,  img: "img/sports/bag-holder-1.jpg" },
     "bag-outdoor":    { anchor: "bag-holder", name: "sports.p3.title", variant: "shop.variant.outdoor", price: 50000,  img: "img/sports/bag-holder-1.jpg" },
-    "phone-indoor":   { anchor: "phone-holder", name: "sports.p4.title", variant: "shop.variant.indoor",  price: 150000, img: "img/sports/phone-holder-1.jpg" },
+    "phone-indoor":   { anchor: "phone-holder", name: "sports.p4.title", variant: "shop.variant.indoor",  price: 125000, img: "img/sports/phone-holder-1.jpg" },
     "phone-outdoor":  { anchor: "phone-holder", name: "sports.p4.title", variant: "shop.variant.outdoor", price: 175000, img: "img/sports/phone-holder-1.jpg" },
     "ball-dispenser": { anchor: "ball-dispenser", name: "sports.p5.title", price: 180000, img: "img/sports/ball-dispenser-1.jpg" }
   };
