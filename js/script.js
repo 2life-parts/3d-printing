@@ -32,6 +32,14 @@
     if (isCurrent) link.setAttribute("aria-current", "page");
   });
 
+  /* ---------- Header shadow once the page is scrolled ---------- */
+  var header = document.querySelector(".site-header");
+  function markScrolled() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
+  if (header) {
+    window.addEventListener("scroll", markScrolled, { passive: true });
+    markScrolled();
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
 
@@ -401,6 +409,17 @@
   }
 
   /* ---- Product photo galleries: crossfade, swipe, arrow keys, colour ---- */
+  /* ---------- "Ask for a price" links: WhatsApp message in the visitor's language ---------- */
+  function updateAskLinks() {
+    document.querySelectorAll("[data-ask]").forEach(function (link) {
+      var part = window.i18n.t("carparts." + link.getAttribute("data-ask") + ".title");
+      var text = window.i18n.t("carparts.message").replace("{part}", part);
+      link.href = "https://wa.me/6281615555777?text=" + encodeURIComponent(text);
+    });
+  }
+  document.addEventListener("i18n:change", updateAskLinks);
+  updateAskLinks();
+
   document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
     var main = gallery.querySelector(".gallery-main");
     var thumbs = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-thumb"));
@@ -500,4 +519,51 @@
     if (document.readyState === "complete") whenIdle();
     else window.addEventListener("load", whenIdle);
   });
+})();
+
+/* ---------- Enlarge a product picture ---------- */
+(function () {
+  var galleries = document.querySelectorAll(".card-photo .gallery");
+  if (!galleries.length || !window.HTMLDialogElement) return;
+  var t = function (k) { return window.i18n.t(k); };
+  var box = document.createElement("dialog");
+  box.className = "zoom";
+  box.innerHTML = '<img class="zoom-img" alt=""><button type="button" class="zoom-btn zoom-close" data-z="zoom.close">\u00d7</button><button type="button" class="zoom-btn zoom-prev" data-z="zoom.prev">\u2039</button><button type="button" class="zoom-btn zoom-next" data-z="zoom.next">\u203a</button>';
+  document.body.appendChild(box);
+  var img = box.querySelector("img"), from = null, watch = null;
+  function step(by) {
+    var thumbs = from.querySelectorAll(".gallery-thumb"), i = 0;
+    if (thumbs.length < 2) return;
+    thumbs.forEach(function (b, n) { if (b.classList.contains("is-active")) i = n; });
+    thumbs[(i + by + thumbs.length) % thumbs.length].click(); /* the page's own gallery picks the photo and colour */
+  }
+  function open(gallery) {
+    from = gallery;
+    var main = gallery.querySelector(".gallery-main");
+    img.src = main.src; img.alt = main.alt;
+    watch = new MutationObserver(function () { img.src = main.src; });
+    watch.observe(main, { attributes: true, attributeFilter: ["src"] });
+    var many = gallery.querySelectorAll(".gallery-thumb").length > 1;
+    box.querySelector(".zoom-prev").hidden = box.querySelector(".zoom-next").hidden = !many;
+    box.showModal();
+  }
+  box.addEventListener("close", function () { if (watch) watch.disconnect(); });
+  box.addEventListener("click", function (e) {
+    var c = e.target.classList;
+    if (c.contains("zoom-prev")) step(-1); else if (c.contains("zoom-next")) step(1); else if (e.target !== img) box.close();
+  });
+  box.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  var x0 = null;
+  img.addEventListener("touchstart", function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  img.addEventListener("touchend", function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) step(d < 0 ? 1 : -1); }, { passive: true });
+  galleries.forEach(function (g) {
+    var main = g.querySelector(".gallery-main"); if (!main) return;
+    var wrap = document.createElement("div"); wrap.className = "zoom-wrap"; main.parentNode.insertBefore(wrap, main); wrap.appendChild(main);
+    var b = document.createElement("button"); b.type = "button"; b.className = "zoom-open"; b.setAttribute("data-z", "zoom.open");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    wrap.appendChild(b);
+    b.addEventListener("click", function () { open(g); }); main.addEventListener("click", function () { open(g); });
+  });
+  function names() { document.querySelectorAll("[data-z]").forEach(function (b) { b.setAttribute("aria-label", t(b.getAttribute("data-z"))); }); }
+  document.addEventListener("i18n:change", names); names();
 })();
